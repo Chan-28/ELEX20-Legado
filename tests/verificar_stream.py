@@ -14,7 +14,6 @@ import argparse
 import asyncio
 import sys
 import time
-from pathlib import Path
 
 
 def parse_args() -> argparse.Namespace:

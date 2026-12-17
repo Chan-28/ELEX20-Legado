@@ -8,7 +8,6 @@ import tempfile
 import shutil
 import subprocess
 from pathlib import Path
-import math
 import mne
 import numpy as np
 from PyQt6 import QtWidgets, QtCore
@@ -44,8 +43,7 @@ def caminho_saida_dir() -> Path:
 
 def calcular_parametros_sinal(raw, n_segmentos=20) -> tuple[list[dict], dict]:
     """
-    Modificado para segmentar o sinal em N partes.
-    Isso garante que o R tenha dados suficientes para gerar estatísticas.
+    Segmenta o sinal em N partes para que o R tenha dados suficientes para gerar estatísticas.
     """
     dados = raw.get_data()
     sfreq = float(raw.info.get("sfreq", 1.0))
@@ -2584,7 +2582,6 @@ def gerar_psd_espectro_python(
         ax2.grid(True, alpha=0.3, linestyle="--")
         ax2.set_facecolor("#f8f9fa")
 
-        # CORRIGIDO: rect como tupla, não lista
         fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.96))
 
         temp_dir = Path(tempfile.gettempdir())
@@ -2690,7 +2687,7 @@ def gerar_psd_espectro_r(
     r2_str       = f"{r2:.3f}"
     freq_max_str = f"{freq_max:.4f}"
 
-    # CORRIGIDO: scale_color_manual com labels fixos — sem paste0 dinâmico nas chaves
+    # scale_color_manual com labels fixos, sem paste0 dinâmico nas chaves
     script_r = f"""
 options(warn = 1)
 args         <- commandArgs(trailingOnly = TRUE)

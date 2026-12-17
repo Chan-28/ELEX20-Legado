@@ -364,8 +364,8 @@ async def example_with_lsl():
 
     # --- CRIAR ENGINE ---
     engine = EMGEngine(
-        device_name="ESP32_EMG",  # ✓ CORRIGIDO
-        char_uuid="6E400003-B5A3-F393-E0A9-E50E24DCCA9E",  # ✓ CORRIGIDO
+        device_name="ESP32_EMG",
+        char_uuid="6E400003-B5A3-F393-E0A9-E50E24DCCA9E",
         sample_rate=500.0,
     )
 

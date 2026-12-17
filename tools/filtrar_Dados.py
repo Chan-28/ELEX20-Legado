@@ -1,7 +1,7 @@
 import argparse
 import time
 from collections import deque
-from typing import Optional, List
+from typing import Optional
 
 import numpy as np
 import scipy.signal as signal
