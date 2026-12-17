@@ -7,7 +7,6 @@ import sys
 import time
 import numpy as np
 import logging
-from pathlib import Path
 
 # Configurar logging
 logging.basicConfig(
